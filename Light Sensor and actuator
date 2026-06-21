@@ -1,0 +1,17 @@
+// --- Light System (Light Sensor + LED) ---
+const int lightSensorPin = 34;
+const int ledPin = 2;
+const int lightThreshold = 2500;
+
+void setupLight() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loopLight() {
+  int lightValue = analogRead(lightSensorPin);
+  // Turn LED on if light is above threshold
+  digitalWrite(ledPin, (lightValue > lightThreshold) ? HIGH : LOW);
+  
+  Serial.print("Light Level: "); Serial.println(lightValue);
+  delay(500);
+}

@@ -1,0 +1,22 @@
+// --- Thermal System (Thermistor + Fan) ---
+#include <math.h>
+const int thermistorPin = 32;
+const int fanRelayPin = 27;
+const float tempThreshold = 35.0;
+const float BETA = 3950;
+
+void setupThermal() {
+  pinMode(fanRelayPin, OUTPUT);
+  digitalWrite(fanRelayPin, HIGH); // Start OFF (Active LOW)
+}
+
+void loopThermal() {
+  int rawTemp = analogRead(thermistorPin);
+  float celsius = 1.0 / (log(1.0 / (4095.0 / rawTemp - 1.0)) / BETA + 1.0 / 298.15) - 273.15;
+  
+  // Turn Fan ON (Active LOW) if temp is above threshold
+  digitalWrite(fanRelayPin, (celsius > tempThreshold) ? LOW : HIGH);
+  
+  Serial.print("Temperature: "); Serial.println(celsius);
+  delay(500);
+}

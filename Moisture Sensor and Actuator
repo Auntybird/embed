@@ -1,0 +1,18 @@
+// --- Moisture System (Soil Sensor + Pump) ---
+const int soilSensorPin = 35;
+const int pumpRelayPin = 26;
+const int soilThreshold = 3000;
+
+void setupMoisture() {
+  pinMode(pumpRelayPin, OUTPUT);
+  digitalWrite(pumpRelayPin, HIGH); // Start OFF (Active LOW)
+}
+
+void loopMoisture() {
+  int soilValue = analogRead(soilSensorPin);
+  // Turn Pump ON (Active LOW) if moisture value is high (dry)
+  digitalWrite(pumpRelayPin, (soilValue > soilThreshold) ? LOW : HIGH);
+  
+  Serial.print("Soil Moisture: "); Serial.println(soilValue);
+  delay(500);
+}
